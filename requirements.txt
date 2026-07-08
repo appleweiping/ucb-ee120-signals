@@ -1,0 +1,5 @@
+# EE120 Signals & Systems — runtime dependencies (CPU-only, pure Python).
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+pytest>=7.0
