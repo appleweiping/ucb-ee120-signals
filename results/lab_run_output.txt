@@ -1,0 +1,61 @@
+
+===== lab1_convolution_lti =====
+[conv] full convolution vs numpy: max abs error = 0.00e+00
+[lti] impulse response vs analytic (1-a)a^n: max err = 6.94e-18
+[lti] BIBO stable (pole at 0.85): True
+[lti] step response final value = 0.9999 (expect 1.0)
+[lti] filtering vs convolving with h: max err = 2.22e-16
+[lti] DC gain |H(1)| = 1.0000 (expect 1.0 for this low-pass)
+[fig] saved D:\Project\electronics\ucb-ee120-signals\labs\..\results\lab1_lti.png
+
+===== lab2_sampling_aliasing =====
+[alias] f (Hz) | fs (Hz) | apparent f (Hz)
+[alias]      90 |    100 |    10.0
+[alias]      30 |     50 |    20.0
+[alias]    1200 |   1000 |   200.0
+[alias]      60 |     50 |    10.0
+[recon] Nyquist OK (60.0 Hz > 2*f_max=20.0): max reconstruction error = 1.56e-02
+[recon] Under-sampled (12.0 Hz < 2*f_max=20): max error = 0.989 (reconstruction fails)
+[fig] saved D:\Project\electronics\ucb-ee120-signals\labs\..\results\lab2_sampling.png
+
+===== lab3_fft =====
+[correct] dft            max abs error vs numpy = 2.92e-12
+[correct] fft_recursive  max abs error vs numpy = 3.28e-14
+[correct] fft_iterative  max abs error vs numpy = 3.18e-14
+[correct] ifft(fft(x)) round-trip error = 1.19e-15
+[timing] N=1024: DFT 155.66 ms, our FFT 10.09 ms, numpy 0.073 ms
+[timing] our FFT is 15.4x faster than our DFT at N=1024
+[spectrum] tones present:   [50, 120, 300]
+[spectrum] tones recovered: [50, 120, 300]
+[fig] saved D:\Project\electronics\ucb-ee120-signals\labs\..\results\lab3_fft.png
+[fig] saved D:\Project\electronics\ucb-ee120-signals\labs\..\results\lab3_timing.png
+
+===== lab4_heart_rate =====
+[hr] true bpm | estimated bpm | abs error
+[hr]       48   |      48.00    |  0.00
+[hr]       60   |      60.00    |  0.00
+[hr]       72   |      72.00    |  0.00
+[hr]       84   |      84.00    |  0.00
+[hr]       96   |      96.00    |  0.00
+[hr]      120   |     120.00    |  0.00
+[hr]      150   |     150.00    |  0.00
+[hr] max error 0.00 bpm, mean 0.00 bpm (FFT bin resolution = 3.0 bpm)
+[fig] saved D:\Project\electronics\ucb-ee120-signals\labs\..\results\lab4_heart_rate.png
+
+===== lab5_image_denoise =====
+[snr]  noisy   SNR =  -8.39 dB   PSNR =  10.64 dB
+[snr]  restored SNR =   7.66 dB   PSNR =  26.69 dB
+[snr]  improvement: dSNR = +16.05 dB, dPSNR = +16.05 dB
+[fig] saved D:\Project\electronics\ucb-ee120-signals\labs\..\results\lab5_denoise.png
+
+===== lab6_feedback_control =====
+[open]  open-loop eigenvalues = [ 0.     0.     4.646 -4.646]
+[open]  max Re(eig) = +4.646  -> UNSTABLE (pole falls)
+[gain]  LQR gain K = [ -3.162  -5.72  -46.032 -10.407]
+[closed] closed-loop eigenvalues = [-8.803 -3.354 -1.699 -1.237]
+[closed] max Re(eig) = -1.237  -> STABLE
+[sim]   closed-loop: settling time 1.12s, final angle +0.0000 rad, peak force 9.21 N
+[sim]   open-loop final angle +0.575 rad (pole has fallen)
+[fig] saved D:\Project\electronics\ucb-ee120-signals\labs\..\results\lab6_control.png
+
+Wrote D:\Project\electronics\ucb-ee120-signals\labs\..\results\metrics.json

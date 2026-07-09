@@ -1,0 +1,45 @@
+
+===== hw1 =====
+  energy_exp: 0.25000000333335
+  power_cos: 0.49999999999999983
+  eo_reconstruct: True
+  sys_a_linear: False
+  sys_b_linear: True
+  period: 16
+
+===== hw2 =====
+  conv: [1.0, 3.0, 6.0, 5.0, 3.0]
+  conv_area: 18.0
+  y_cont_t3: 0.9502129316499527
+  impulse_matches_analytic: True
+  step_final: 2.0
+  eig_ratio_err: 4.010656666373001e-15
+  H_dc: 2.0
+
+===== hw3 =====
+  a0: 0.5
+  a1_imag: -0.3183098861772457
+  a2_abs: 2.728484105318785e-17
+  ctft_exp_dc: 0.5000000016666721
+  rect_area: 2.0
+  parseval_lhs: 0.5
+  parseval_rhs: 0.4999898678816659
+
+===== hw4 =====
+  dtft_dc: 2.0
+  dtft_pi: 0.6666666666666666
+  dirichlet_peak: 8.0
+  dirichlet_null: 3.6562856175007175e-16
+  alias: 50.0
+  dft_peak_k0: 7.999999999999999
+  dft_peak_Nmk0: 7.999999999999999
+  dft_offpeak: 1.9929036704223445e-15
+
+===== hw5 =====
+  laplace_a2_s1: 0.3333333358333416
+  z_pole: 0.5
+  feedback_k_lo: -0.4989999999999999
+  feedback_k_hi: 1.499
+  cartpole_ol_max_re: 4.6456431201718456
+  cartpole_lambda_formula: 4.6456431201718456
+  cartpole_cl_max_re: -1.236898335266343

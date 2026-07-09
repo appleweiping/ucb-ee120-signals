@@ -1,0 +1,70 @@
+{
+  "lab1_convolution_lti": {
+    "conv_max_err": 0.0,
+    "impulse_analytic_err": 6.938893903907228e-18,
+    "step_final_value": 0.9999417715080066,
+    "conv_equals_filter_err": 2.220446049250313e-16,
+    "dc_gain": 1.0,
+    "bibo_stable": true
+  },
+  "lab2_sampling_aliasing": {
+    "aliases": {
+      "90@100": 10,
+      "30@50": 20,
+      "1200@1000": 200,
+      "60@50": 10
+    },
+    "nyquist_recon_err": 0.015631505010726854,
+    "undersampled_err": 0.989024831193261
+  },
+  "lab3_fft": {
+    "max_err": {
+      "dft": 2.923814288284331e-12,
+      "fft_recursive": 3.275440170573378e-14,
+      "fft_iterative": 3.1776437161565096e-14
+    },
+    "roundtrip_err": 1.186692873213599e-15,
+    "fft_vs_dft_speedup": 15.431406763085988,
+    "tones_recovered": [
+      50,
+      120,
+      300
+    ]
+  },
+  "lab4_heart_rate": {
+    "estimates": {
+      "48": 48.0,
+      "60": 60.0,
+      "72": 72.00000000000001,
+      "84": 84.00000000000001,
+      "96": 96.0,
+      "120": 120.0,
+      "150": 150.0
+    },
+    "max_abs_error_bpm": 1.4210854715202004e-14,
+    "mean_abs_error_bpm": 4.0602442043434294e-15,
+    "fft_resolution_bpm": 3.0
+  },
+  "lab5_image_denoise": {
+    "snr_noisy_db": -8.385587625562364,
+    "snr_restored_db": 7.661831951286754,
+    "snr_gain_db": 16.047419576849116,
+    "psnr_noisy_db": 10.642092616615733,
+    "psnr_restored_db": 26.689512193464854,
+    "psnr_gain_db": 16.047419576849123
+  },
+  "lab6_feedback_control": {
+    "open_loop_max_re": 4.6456431201718456,
+    "closed_loop_max_re": -1.236898335266343,
+    "settling_time_s": 1.12,
+    "closed_final_angle_rad": 2.972695144269291e-05,
+    "open_final_angle_rad": 0.5752177749651992,
+    "peak_force_n": 9.206338814087323,
+    "lqr_gain": [
+      -3.1622776601683933,
+      -5.720126663763185,
+      -46.031694070436615,
+      -10.40662249751149
+    ]
+  }
+}

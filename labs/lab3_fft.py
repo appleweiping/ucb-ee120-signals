@@ -19,6 +19,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.signal import find_peaks
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from ee120 import dft  # noqa: E402
@@ -43,31 +44,40 @@ def main() -> dict:
     inv_err = np.max(np.abs(dft.ifft(dft.fft(r)) - r))
     print(f"[correct] ifft(fft(x)) round-trip error = {inv_err:.2e}")
 
-    # --- 2. Timing: DFT vs FFT vs numpy ------------------------------------ #
+    # --- 2. Timing: DFT vs FFT vs numpy (best-of-N to reduce OS jitter) ----- #
+    def best_time(fn, x, repeats=5):
+        best = float("inf")
+        for _ in range(repeats):
+            s = time.perf_counter()
+            fn(x)
+            best = min(best, time.perf_counter() - s)
+        return best
+
     sizes = [64, 128, 256, 512, 1024]
     t_dft, t_fft, t_np = [], [], []
     for N in sizes:
         x = rng.normal(size=N)
-        s = time.perf_counter(); dft.dft(x); t_dft.append(time.perf_counter() - s)
-        s = time.perf_counter(); dft.fft(x); t_fft.append(time.perf_counter() - s)
-        s = time.perf_counter(); np.fft.fft(x); t_np.append(time.perf_counter() - s)
+        t_dft.append(best_time(dft.dft, x))
+        t_fft.append(best_time(dft.fft, x))
+        t_np.append(best_time(np.fft.fft, x))
     speedup = t_dft[-1] / t_fft[-1]
     print(f"[timing] N={sizes[-1]}: DFT {t_dft[-1]*1e3:.2f} ms, "
           f"our FFT {t_fft[-1]*1e3:.2f} ms, numpy {t_np[-1]*1e3:.3f} ms")
     print(f"[timing] our FFT is {speedup:.1f}x faster than our DFT at N={sizes[-1]}")
 
     # --- 3. Spectral analysis of a multi-tone signal ----------------------- #
+    # fs == N gives 1 Hz bins so the tones land exactly on FFT bins.
     fs = 1000.0
-    N = 1024
+    N = 1000
     t = np.arange(N) / fs
     tones = [(50, 1.0), (120, 0.5), (300, 0.8)]
     x = sum(a * np.sin(2 * np.pi * f * t) for f, a in tones)
     freqs, mag = dft.magnitude_spectrum(x, fs)
-    # find the 3 tallest peaks
-    peaks = np.argsort(mag)[::-1]
-    found = sorted({round(freqs[p]) for p in peaks[:6]})[:3]
-    print(f"[spectrum] tones present: {[f for f, _ in tones]}")
-    print(f"[spectrum] tones recovered from FFT peaks: {found}")
+    # locate well-separated spectral peaks above a threshold
+    peak_idx, _ = find_peaks(mag, height=0.1, distance=5)
+    found = sorted(int(round(freqs[p])) for p in peak_idx)
+    print(f"[spectrum] tones present:   {[f for f, _ in tones]}")
+    print(f"[spectrum] tones recovered: {found}")
 
     # --- figures ----------------------------------------------------------- #
     fig, ax = plt.subplots(figsize=(9, 4))
